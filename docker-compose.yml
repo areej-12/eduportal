@@ -1,0 +1,8 @@
+version: '3'
+services:
+    jobs:
+        container_name: course-api
+        Build: .
+        port: 5000
+
+    #docker compose yml
