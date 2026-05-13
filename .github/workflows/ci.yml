@@ -1,0 +1,22 @@
+name:  CI
+on: 
+  push:
+       branch: ['main']
+  jobs:
+      test:
+         -step: checkout
+         uses: actions/checkout@v4
+         -step: install dependencies python
+         uses : actions/setup-python
+         with: python:3.11
+         -step: health point check
+         run:  curl --fail http://127.0.0.1:5000/api/health
+         -step: install requirements.txt
+         uses: pip install -r requirements.txt .
+      build-docker:
+          -step : declare the image
+          run : docker images
+          -step : build the images
+          run : docker build cousre-api
+          -step : Run the image
+          run : docker run course-api
